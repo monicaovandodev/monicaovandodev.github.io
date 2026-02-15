@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Study: Automação de Abandono de Carrinho | Mônica Ovando</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="case-study.css">
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-logo">MO</a>
+            <ul class="nav-menu">
+                <li><a href="../index.html#home" class="nav-link">Início</a></li>
+                <li><a href="../index.html#work" class="nav-link">Portfolio</a></li>
+                <li><a href="../index.html#contact" class="nav-link">Contato</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="case-hero">
+        <div class="container">
+            <a href="../index.html#work" class="back-link">← Voltar ao Portfolio</a>
+            <div class="case-header">
+                <span class="case-tag">Automação & CRM • Journey Builder</span>
+                <h1 class="case-title">Jornada de Recuperação de Carrinho Abandonado</h1>
+                <p class="case-subtitle">
+                    Automação inteligente multi-touchpoint para recuperar vendas perdidas através de comunicação 
+                    personalizada e estratégica no momento certo, desenvolvida para e-commerce de beleza.
+                </p>
+            </div>
+            <div class="case-metrics">
+                <div class="metric">
+                    <span class="metric-value">18%</span>
+                    <span class="metric-label">Taxa de Recuperação</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-value">R$ 3.2M</span>
+                    <span class="metric-label">Revenue Recuperado</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-value">3</span>
+                    <span class="metric-label">Emails na Jornada</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-value">42%</span>
+                    <span class="metric-label">Open Rate Médio</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="case-section">
+        <div class="container">
+            <div class="section-grid">
+                <div class="section-sidebar">
+                    <h3>Contexto</h3>
+                    <ul class="info-list">
+                        <li><strong>Cliente:</strong> Grupo Boticário</li>
+                        <li><strong>Período:</strong> 2023-2024</li>
+                        <li><strong>Plataforma:</strong> SFMC Journey Builder</li>
+                        <li><strong>Tipo:</strong> Automação Transacional</li>
+                    </ul>
+                    <h3>Stack Técnico</h3>
+                    <div class="tech-stack">
+                        <span class="tech-badge">Journey Builder</span>
+                        <span class="tech-badge">AMPscript</span>
+                        <span class="tech-badge">SQL</span>
+                        <span class="tech-badge">API</span>
+                        <span class="tech-badge">Einstein</span>
+                    </div>
+                </div>
+                <div class="section-content">
+                    <h2>O Problema</h2>
+                    <p>
+                        Análise de dados revelou que <strong>68% dos carrinhos</strong> no e-commerce eram abandonados antes da finalização da compra, 
+                        representando uma perda potencial de milhões em revenue mensal. Os principais motivos identificados foram:
+                    </p>
+                    <ul>
+                        <li><strong>Custos de frete:</strong> 35% dos abandonos</li>
+                        <li><strong>Processo de checkout complexo:</strong> 28%</li>
+                        <li><strong>Indecisão/comparação de preços:</strong> 22%</li>
+                        <li><strong>Problemas técnicos:</strong> 8%</li>
+                        <li><strong>Outros motivos:</strong> 7%</li>
+                    </ul>
+
+                    <h2>A Estratégia</h2>
+                    <p>
+                        Desenvolvi uma jornada automatizada de 3 touchpoints ao longo de 7 dias, cada um com objetivo e 
+                        personalização específicos baseados no comportamento e perfil do cliente:
+                    </p>
+
+                    <div class="solution-features">
+                        <div class="feature-card">
+                            <div class="feature-icon">📧</div>
+                            <h4>Email 1 - Lembrete Suave</h4>
+                            <p>Enviado 4h após abandono, focando nos produtos deixados</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🎁</div>
+                            <h4>Email 2 - Incentivo</h4>
+                            <p>24h depois, oferecendo frete grátis ou desconto condicional</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">⏰</div>
+                            <h4>Email 3 - Urgência</h4>
+                            <p>72h depois, criando senso de urgência com estoque limitado</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="case-section tech-section">
+        <div class="container">
+            <h2 class="section-title-centered">Implementação Técnica</h2>
+            
+            <!-- Journey Architecture -->
+            <div class="tech-block">
+                <h3>1. Arquitetura da Journey</h3>
+                <p>Estrutura do Journey Builder com decisões inteligentes:</p>
+                
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">Journey Flow</span>
+                        <span class="code-file">abandoned-cart-journey.json</span>
+                    </div>
+                    <pre><code>ENTRADA (API Trigger)
+    ↓
+[Decision Split: Valor do Carrinho]
+    ├─ < R$ 100: Journey Básica (sem desconto)
+    ├─ R$ 100-300: Journey com Frete Grátis
+    └─ > R$ 300: Journey Premium (desconto + brindes)
+    ↓
+[Wait 4 horas]
+    ↓
+[Decision Split: Já comprou?]
+    ├─ SIM → EXIT (sucesso)
+    └─ NÃO → Continua
+        ↓
+    [EMAIL 1: Lembrete Suave]
+        ├─ Template personalizado por categoria
+        ├─ Produtos deixados no carrinho
+        └─ Recomendações relacionadas
+        ↓
+    [Einstein Engagement Scoring]
+        ├─ High Engagement → Continua normal
+        └─ Low Engagement → Ajusta timing
+        ↓
+    [Wait 20 horas]
+        ↓
+    [Decision Split: Já comprou?]
+        ├─ SIM → EXIT (sucesso)
+        └─ NÃO → Continua
+            ↓
+        [EMAIL 2: Incentivo]
+            ├─ Frete grátis OU desconto 10%
+            ├─ Countdown timer
+            └─ Prova social (reviews)
+            ↓
+        [Wait 48 horas]
+            ↓
+        [Decision Split: Já comprou?]
+            ├─ SIM → EXIT (sucesso)
+            └─ NÃO → Continua
+                ↓
+            [EMAIL 3: Última Chance]
+                ├─ Urgência (estoque limitado)
+                ├─ Benefícios exclusivos
+                └─ Atendimento personalizado
+                ↓
+            [Wait 7 dias]
+                ↓
+            EXIT (não converteu)
+                ↓
+            [Update: Segmento "Needs Win-Back"]</code></pre>
+                </div>
+            </div>
+
+            <!-- Data Extensions -->
+            <div class="tech-block">
+                <h3>2. Estrutura de Dados</h3>
+                <p>Data Extensions para suportar a jornada:</p>
+                
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">SQL</span>
+                        <span class="code-file">data-structure.sql</span>
+                    </div>
+                    <pre><code>-- DE: AbandonedCarts (Entry Source)
+CartID (Text, Primary Key)
+SubscriberKey (Text)
+Email (Email Address)
+CartValue (Decimal)
+CartItems (Number)
+AbandonedDate (Date)
+ProductCategories (Text) -- JSON array
+HasDiscountCoupon (Boolean)
+DeviceType (Text) -- 'mobile', 'desktop', 'tablet'
+SessionDuration (Number) -- segundos
+ReturnCustomer (Boolean)
+
+-- DE: CartProducts
+CartID (Text)
+ProductID (Text)
+ProductName (Text)
+ProductImage (Text)
+ProductURL (Text)
+Price (Decimal)
+Quantity (Number)
+Category (Text)
+StockStatus (Text)
+
+-- DE: CustomerProfile
+SubscriberKey (Text, Primary Key)
+FirstName (Text)
+LastName (Text)
+PreferredCategory (Text)
+LTV (Decimal) -- Lifetime Value
+PurchaseFrequency (Text) -- 'high', 'medium', 'low'
+AvgOrderValue (Decimal)
+LastPurchaseDate (Date)
+EmailEngagementScore (Number) -- 1-100
+
+-- DE: JourneyTracking
+CartID (Text)
+JourneyStatus (Text) -- 'active', 'converted', 'exited'
+Email1Sent (Boolean)
+Email1OpenDate (Date)
+Email1ClickDate (Date)
+Email2Sent (Boolean)
+Email2OpenDate (Date)
+Email2ClickDate (Date)
+Email3Sent (Boolean)
+Email3OpenDate (Date)
+Email3ClickDate (Date)
+ConversionDate (Date)
+RecoveredValue (Decimal)</code></pre>
+                </div>
+            </div>
+
+            <!-- AMPscript Email 1 -->
+            <div class="tech-block">
+                <h3>3. Email 1 - Lembrete Suave (AMPscript)</h3>
+                <p>Template responsivo com produtos do carrinho:</p>
+                
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">AMPscript</span>
+                        <span class="code-file">email-1-reminder.amp</span>
+                    </div>
+                    <pre><code>%%[
+/* ===================================
+   EMAIL 1: LEMBRETE SUAVE
+   Enviado 4h após abandono
+   =================================== */
+
+/* Dados do Journey */
+VAR @cartID, @subscriberKey, @email, @firstName
+VAR @cartValue, @cartItems, @abandonedDate
+
+SET @cartID = AttributeValue("CartID")
+SET @subscriberKey = AttributeValue("SubscriberKey")
+SET @email = AttributeValue("EmailAddress")
+SET @cartValue = AttributeValue("CartValue")
+SET @cartItems = AttributeValue("CartItems")
+
+/* Lookup Customer Profile */
+VAR @customerRow, @preferredCategory, @ltv
+SET @customerRow = LookupRow("CustomerProfile", "SubscriberKey", @subscriberKey)
+SET @firstName = Field(@customerRow, "FirstName")
+SET @preferredCategory = Field(@customerRow, "PreferredCategory")
+SET @ltv = Field(@customerRow, "LTV")
+
+/* Saudação personalizada por período do dia */
+VAR @greeting, @currentHour
+SET @currentHour = Format(Now(), "HH")
+
+IF @currentHour < 12 THEN
+    SET @greeting = "Bom dia"
+ELSEIF @currentHour < 18 THEN
+    SET @greeting = "Boa tarde"
+ELSE
+    SET @greeting = "Boa noite"
+ENDIF
+
+/* Lookup produtos do carrinho */
+VAR @cartProducts, @productCount, @i, @productRow
+SET @cartProducts = LookupRows("CartProducts", "CartID", @cartID)
+SET @productCount = RowCount(@cartProducts)
+
+/* Define incentivo baseado em LTV */
+VAR @incentiveMessage
+IF @ltv > 1000 THEN
+    SET @incentiveMessage = "Como cliente VIP, você tem frete grátis em todos os pedidos!"
+ELSEIF @cartValue > 200 THEN
+    SET @incentiveMessage = "Está quase lá! Ganhe frete grátis em compras acima de R$ 250"
+ELSE
+    SET @incentiveMessage = "Aproveite nossos preços especiais"
+ENDIF
+]%%
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Você esqueceu algo no carrinho</title>
+</head>
+<body style="margin: 0; padding: 0; font-family: Arial, sans-serif;">
+    
+<table width="100%" cellpadding="0" cellspacing="0" bgcolor="#f5f5f5">
+    <tr>
+        <td align="center" style="padding: 40px 20px;">
+            
+            <!-- Container Principal -->
+            <table width="600" cellpadding="0" cellspacing="0" bgcolor="#ffffff" style="border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+                
+                <!-- Header -->
+                <tr>
+                    <td style="padding: 30px; text-align: center; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); border-radius: 12px 12px 0 0;">
+                        <h1 style="margin: 0; color: #ffffff; font-size: 28px; font-weight: 300;">
+                            🛍️ Ei, %%=v(@firstName)=%%!
+                        </h1>
+                    </td>
+                </tr>
+
+                <!-- Saudação -->
+                <tr>
+                    <td style="padding: 30px 40px 20px;">
+                        <p style="margin: 0 0 20px; color: #333; font-size: 16px; line-height: 1.6;">
+                            %%=v(@greeting)=%%! Percebemos que você deixou alguns produtos incríveis no seu carrinho. 
+                            Separamos eles especialmente para você! 😊
+                        </p>
+                    </td>
+                </tr>
+
+                <!-- Produtos do Carrinho -->
+                <tr>
+                    <td style="padding: 0 40px 20px;">
+                        <h3 style="color: #1a1a2e; font-size: 18px; margin: 0 0 20px; border-bottom: 2px solid #e94560; padding-bottom: 10px;">
+                            Seus Produtos
+                        </h3>
+                        
+                        %%[
+                        /* Loop pelos produtos */
+                        SET @i = 1
+                        WHILE @i <= @productCount DO
+                            SET @productRow = Row(@cartProducts, @i)
+                            
+                            VAR @productName, @productImage, @productURL, @price, @quantity
+                            SET @productName = Field(@productRow, "ProductName")
+                            SET @productImage = Field(@productRow, "ProductImage")
+                            SET @productURL = Field(@productRow, "ProductURL")
+                            SET @price = Field(@productRow, "Price")
+                            SET @quantity = Field(@productRow, "Quantity")
+                            
+                            /* Add UTM tracking */
+                            SET @productURL = Concat(@productURL, "?utm_source=email&utm_medium=cart_recovery&utm_campaign=email1&cart_id=", @cartID)
+                        ]%%
+                        
+                        <!-- Produto -->
+                        <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom: 20px; border: 1px solid #e0e0e0; border-radius: 8px; overflow: hidden;">
+                            <tr>
+                                <td width="120" style="padding: 15px;">
+                                    <a href="%%=RedirectTo(@productURL)=%%">
+                                        <img src="%%=v(@productImage)=%%" alt="%%=v(@productName)=%%" width="100" height="100" style="display: block; border-radius: 8px; object-fit: cover;" />
+                                    </a>
+                                </td>
+                                <td style="padding: 15px;">
+                                    <h4 style="margin: 0 0 5px; color: #333; font-size: 16px;">
+                                        <a href="%%=RedirectTo(@productURL)=%%" style="color: #333; text-decoration: none;">
+                                            %%=v(@productName)=%%
+                                        </a>
+                                    </h4>
+                                    <p style="margin: 0 0 10px; color: #666; font-size: 14px;">
+                                        Quantidade: %%=v(@quantity)=%%
+                                    </p>
+                                    <p style="margin: 0; color: #e94560; font-size: 18px; font-weight: bold;">
+                                        R$ %%=FormatNumber(@price, "N2", "pt-BR")=%%
+                                    </p>
+                                </td>
+                            </tr>
+                        </table>
+                        
+                        %%[
+                            SET @i = Add(@i, 1)
+                        ENDWHILE
+                        ]%%
+                        
+                        <!-- Total -->
+                        <table width="100%" cellpadding="15" cellspacing="0" style="background: #f9f9f9; border-radius: 8px; margin-top: 20px;">
+                            <tr>
+                                <td align="right">
+                                    <p style="margin: 0; color: #666; font-size: 14px;">
+                                        Total do Carrinho:
+                                    </p>
+                                    <p style="margin: 5px 0 0; color: #1a1a2e; font-size: 24px; font-weight: bold;">
+                                        R$ %%=FormatNumber(@cartValue, "N2", "pt-BR")=%%
+                                    </p>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+
+                <!-- Incentivo -->
+                <tr>
+                    <td style="padding: 0 40px 20px;">
+                        <table width="100%" cellpadding="15" cellspacing="0" style="background: linear-gradient(135deg, #e94560 0%, #d63651 100%); border-radius: 8px;">
+                            <tr>
+                                <td align="center">
+                                    <p style="margin: 0; color: #fff; font-size: 16px; font-weight: 500;">
+                                        💝 %%=v(@incentiveMessage)=%%
+                                    </p>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+
+                <!-- CTA Principal -->
+                <tr>
+                    <td style="padding: 0 40px 30px;" align="center">
+                        %%[
+                        VAR @checkoutURL
+                        SET @checkoutURL = Concat("https://www.grupoboticario.com.br/checkout?cart_id=", @cartID, "&utm_source=email&utm_medium=cart_recovery&utm_campaign=email1")
+                        ]%%
+                        <a href="%%=RedirectTo(@checkoutURL)=%%" style="display: inline-block; padding: 16px 40px; background: #e94560; color: #fff; text-decoration: none; border-radius: 8px; font-size: 18px; font-weight: bold; box-shadow: 0 4px 12px rgba(233, 69, 96, 0.3);">
+                            Finalizar Minha Compra
+                        </a>
+                    </td>
+                </tr>
+
+                <!-- Recomendações -->
+                <tr>
+                    <td style="padding: 20px 40px 40px; background: #f9f9f9;">
+                        <h4 style="margin: 0 0 15px; color: #333; font-size: 16px; text-align: center;">
+                            Você também pode gostar:
+                        </h4>
+                        <!-- Aqui viriam produtos recomendados via lookup similar ao case de vitrine -->
+                    </td>
+                </tr>
+
+                <!-- Footer -->
+                <tr>
+                    <td style="padding: 30px; text-align: center; background: #1a1a2e; border-radius: 0 0 12px 12px;">
+                        <p style="margin: 0 0 10px; color: rgba(255,255,255,0.6); font-size: 12px;">
+                            Dúvidas? Nossa equipe está pronta para ajudar!
+                        </p>
+                        <a href="https://www.grupoboticario.com.br/atendimento" style="color: #e94560; text-decoration: none; font-size: 12px;">
+                            Central de Atendimento
+                        </a>
+                    </td>
+                </tr>
+                
+            </table>
+            
+        </td>
+    </tr>
+</table>
+
+</body>
+</html></code></pre>
+                </div>
+            </div>
+
+            <!-- SQL Queries -->
+            <div class="tech-block">
+                <h3>4. SQL - Atualização de Status</h3>
+                <p>Query automation para detectar conversões e atualizar journey:</p>
+                
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">SQL</span>
+                        <span class="code-file">check-conversions.sql</span>
+                    </div>
+                    <pre><code>-- Automation que roda a cada hora para detectar conversões
+-- e atualizar status da journey
+
+UPDATE jt
+SET 
+    jt.JourneyStatus = 'converted',
+    jt.ConversionDate = o.OrderDate,
+    jt.RecoveredValue = o.OrderTotal
+FROM JourneyTracking jt
+INNER JOIN Orders o
+    ON jt.CartID = o.CartID
+WHERE 
+    jt.JourneyStatus = 'active'
+    AND o.OrderDate >= jt.Email1SentDate
+    AND o.OrderStatus IN ('completed', 'processing')
+
+-- Log de performance para análise
+INSERT INTO JourneyPerformance (
+    CartID,
+    RecoveryTouchpoint,
+    TimeTo Conversion,
+    RecoveredValue
+)
+SELECT 
+    jt.CartID,
+    CASE 
+        WHEN jt.ConversionDate <= DATEADD(day, 1, jt.Email1SentDate) THEN 'Email 1'
+        WHEN jt.ConversionDate <= DATEADD(day, 2, jt.Email2SentDate) THEN 'Email 2'
+        WHEN jt.ConversionDate <= DATEADD(day, 3, jt.Email3SentDate) THEN 'Email 3'
+        ELSE 'Organic'
+    END,
+    DATEDIFF(hour, ac.AbandonedDate, jt.ConversionDate),
+    jt.RecoveredValue
+FROM JourneyTracking jt
+INNER JOIN AbandonedCarts ac ON jt.CartID = ac.CartID
+WHERE 
+    jt.JourneyStatus = 'converted'
+    AND jt.ConversionDate >= DATEADD(day, -1, GETDATE())</code></pre>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Results -->
+    <section class="case-section results-section">
+        <div class="container">
+            <h2 class="section-title-centered">Resultados</h2>
+            
+            <div class="results-grid">
+                <div class="result-card">
+                    <div class="result-icon">💰</div>
+                    <h3>Recuperação de Revenue</h3>
+                    <ul>
+                        <li><strong>R$ 3.2M recuperados</strong> em 6 meses</li>
+                        <li><strong>18% taxa de conversão</strong> geral da journey</li>
+                        <li><strong>42% recovery rate</strong> após Email 1</li>
+                        <li><strong>ROI de 1,850%</strong> do projeto</li>
+                    </ul>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-icon">📊</div>
+                    <h3>Métricas de Engajamento</h3>
+                    <ul>
+                        <li><strong>42% Open Rate</strong> médio (vs 18% benchmark)</li>
+                        <li><strong>28% Click Rate</strong> em produtos</li>
+                        <li><strong>12min tempo médio</strong> de decisão pós-email</li>
+                        <li><strong>2.3x maior AOV</strong> vs compra inicial</li>
+                    </ul>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-icon">🎯</div>
+                    <h3>Performance por Touchpoint</h3>
+                    <ul>
+                        <li><strong>Email 1:</strong> 42% recovery, 38% open</li>
+                        <li><strong>Email 2:</strong> 35% recovery, 45% open</li>
+                        <li><strong>Email 3:</strong> 23% recovery, 52% open</li>
+                        <li><strong>Conversão orgânica:</strong> 8% adicional</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Learnings -->
+    <section class="case-section">
+        <div class="container">
+            <h2 class="section-title-centered">Aprendizados Chave</h2>
+            
+            <div class="learnings-content">
+                <div class="learning-block">
+                    <h3>⏱️ Timing Otimizado</h3>
+                    <ul>
+                        <li>4h é o sweet spot para Email 1 (não muito cedo, não tarde)</li>
+                        <li>Mobile users respondem melhor em horários noturnos</li>
+                        <li>Fim de semana tem 15% menos conversão</li>
+                        <li>Manhãs de segunda têm maior engajamento</li>
+                    </ul>
+                </div>
+
+                <div class="learning-block">
+                    <h3>💸 Estratégia de Incentivos</h3>
+                    <ul>
+                        <li>Frete grátis > Desconto percentual em efetividade</li>
+                        <li>Urgência artificial funciona se for genuína</li>
+                        <li>Clientes VIP preferem benefícios exclusivos a descontos</li>
+                        <li>Incentivo no Email 2 aumenta conversão em 2.1x</li>
+                    </ul>
+                </div>
+
+                <div class="learning-block">
+                    <h3>🎨 Design & Copy</h3>
+                    <ul>
+                        <li>Imagens grandes de produtos aumentam CTR em 34%</li>
+                        <li>Tone casual > formal para produtos de beleza</li>
+                        <li>Reviews sociais aumentam confiança</li>
+                        <li>CTA claro e destacado é essencial</li>
+                    </ul>
+                </div>
+
+                <div class="learning-block">
+                    <h3>🔧 Aspectos Técnicos</h3>
+                    <ul>
+                        <li>Journey precisa handle edge cases (produto esgotado)</li>
+                        <li>API trigger deve ter retry logic</li>
+                        <li>Monitoramento em tempo real previne problemas</li>
+                        <li>Data retention afeta performance de lookups</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="case-cta">
+        <div class="container">
+            <h2>Interessado em automações como esta?</h2>
+            <p>Posso ajudar sua empresa a recuperar revenue perdido e otimizar suas jornadas de cliente.</p>
+            <div class="cta-buttons">
+                <a href="../index.html#work" class="btn btn-primary">Ver Mais Projetos</a>
+                <a href="../index.html#contact" class="btn btn-secondary">Entrar em Contato</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <div class="footer-logo">MO</div>
+                    <p class="footer-tagline">Desenvolvendo experiências de email marketing que convertem</p>
+                </div>
+                <div class="footer-right">
+                    <div class="footer-links">
+                        <a href="../index.html#home">Início</a>
+                        <a href="../index.html#work">Portfolio</a>
+                        <a href="../index.html#contact">Contato</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Mônica Ovando. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

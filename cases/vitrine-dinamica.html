@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Study: Vitrine Dinâmica com AMPscript | Mônica Ovando</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="case-study.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-logo">MO</a>
+            <ul class="nav-menu">
+                <li><a href="../index.html#home" class="nav-link">Início</a></li>
+                <li><a href="../index.html#work" class="nav-link">Portfolio</a></li>
+                <li><a href="../index.html#contact" class="nav-link">Contato</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="case-hero">
+        <div class="container">
+            <a href="../index.html#work" class="back-link">← Voltar ao Portfolio</a>
+            <div class="case-header">
+                <span class="case-tag">Personalização Avançada • SFMC</span>
+                <h1 class="case-title">Vitrine Dinâmica de Produtos com AMPscript</h1>
+                <p class="case-subtitle">
+                    Sistema de recomendação personalizada de produtos de beleza baseado em histórico de compras, 
+                    preferências e comportamento do usuário, desenvolvido para Grupo Boticário.
+                </p>
+            </div>
+            <div class="case-metrics">
+                <div class="metric">
+                    <span class="metric-value">+22%</span>
+                    <span class="metric-label">CTR</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-value">+15%</span>
+                    <span class="metric-label">Conversão</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-value">4.2M</span>
+                    <span class="metric-label">Emails/Mês</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-value">98.5%</span>
+                    <span class="metric-label">Entregabilidade</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Overview -->
+    <section class="case-section">
+        <div class="container">
+            <div class="section-grid">
+                <div class="section-sidebar">
+                    <h3>Contexto</h3>
+                    <ul class="info-list">
+                        <li><strong>Cliente:</strong> Grupo Boticário</li>
+                        <li><strong>Período:</strong> 2023-2024</li>
+                        <li><strong>Plataforma:</strong> Salesforce Marketing Cloud</li>
+                        <li><strong>Tipo:</strong> Email Marketing Transacional</li>
+                    </ul>
+                    <h3>Stack Técnico</h3>
+                    <div class="tech-stack">
+                        <span class="tech-badge">AMPscript</span>
+                        <span class="tech-badge">SQL</span>
+                        <span class="tech-badge">HTML/CSS</span>
+                        <span class="tech-badge">Journey Builder</span>
+                        <span class="tech-badge">Content Builder</span>
+                        <span class="tech-badge">Data Extensions</span>
+                    </div>
+                </div>
+                <div class="section-content">
+                    <h2>O Desafio</h2>
+                    <p>
+                        O Grupo Boticário precisava aumentar a relevância de suas comunicações de email marketing, 
+                        apresentando produtos personalizados para cada cliente baseado em:
+                    </p>
+                    <ul>
+                        <li>Histórico de compras anteriores</li>
+                        <li>Categorias de interesse (perfumaria, maquiagem, skincare)</li>
+                        <li>Faixa etária e perfil de cliente</li>
+                        <li>Geolocalização (disponibilidade regional)</li>
+                        <li>Estoque e promoções vigentes</li>
+                    </ul>
+
+                    <h2>A Solução</h2>
+                    <p>
+                        Desenvolvi um sistema de vitrines dinâmicas utilizando AMPscript que consulta múltiplas 
+                        Data Extensions e aplica lógicas condicionais complexas para selecionar os produtos mais 
+                        relevantes para cada destinatário em tempo real.
+                    </p>
+
+                    <div class="solution-features">
+                        <div class="feature-card">
+                            <div class="feature-icon">🎯</div>
+                            <h4>Segmentação Inteligente</h4>
+                            <p>Análise de até 12 variáveis de comportamento e preferência</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">⚡</div>
+                            <h4>Performance</h4>
+                            <p>Renderização em < 2s para vitrines com 8+ produtos</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🔄</div>
+                            <h4>Atualização Real-Time</h4>
+                            <p>Integração com sistemas de estoque e pricing</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">📱</div>
+                            <h4>Responsivo</h4>
+                            <p>Design adaptativo para mobile e desktop</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Implementation -->
+    <section class="case-section tech-section">
+        <div class="container">
+            <h2 class="section-title-centered">Implementação Técnica</h2>
+            
+            <!-- Architecture -->
+            <div class="tech-block">
+                <h3>1. Arquitetura de Dados</h3>
+                <p>Estrutura de Data Extensions para suportar a personalização:</p>
+                
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">SQL</span>
+                        <span class="code-file">data-extensions-structure.sql</span>
+                    </div>
+                    <pre><code>-- Data Extension: Customers
+-- Armazena perfil e preferências do cliente
+SubscriberKey (Text, Primary Key)
+Email (Email Address)
+FirstName (Text)
+AgeGroup (Text) -- '18-25', '26-35', '36-50', '50+'
+Gender (Text)
+State (Text)
+PreferredCategory (Text) -- 'perfume', 'makeup', 'skincare'
+CustomerTier (Text) -- 'bronze', 'silver', 'gold', 'platinum'
+
+-- Data Extension: PurchaseHistory
+-- Histórico de compras
+SubscriberKey (Text)
+ProductID (Text)
+ProductCategory (Text)
+PurchaseDate (Date)
+PurchaseValue (Decimal)
+
+-- Data Extension: ProductCatalog
+-- Catálogo de produtos com metadados
+ProductID (Text, Primary Key)
+ProductName (Text)
+Category (Text)
+SubCategory (Text)
+Price (Decimal)
+DiscountPrice (Decimal)
+ImageURL (Text)
+ProductURL (Text)
+StockStatus (Text) -- 'in_stock', 'low_stock', 'out_of_stock'
+AvailableStates (Text) -- 'ALL' ou 'SP,RJ,MG'
+IsNewArrival (Boolean)
+IsBestseller (Boolean)
+AgeGroupTarget (Text)
+
+-- Data Extension: ProductRecommendations
+-- Recomendações pré-calculadas via SQL automation
+SubscriberKey (Text)
+RecommendationType (Text) -- 'cross_sell', 'upsell', 'similar'
+ProductID (Text)
+RecommendationScore (Decimal)
+CreatedDate (Date)</code></pre>
+                </div>
+            </div>
+
+            <!-- SQL Query -->
+            <div class="tech-block">
+                <h3>2. SQL Query para Recomendações</h3>
+                <p>Automation Studio Query que calcula recomendações diariamente:</p>
+                
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">SQL</span>
+                        <span class="code-file">calculate-recommendations.sql</span>
+                    </div>
+                    <pre><code>-- Calcula produtos recomendados baseado em múltiplos fatores
+SELECT 
+    c.SubscriberKey,
+    p.ProductID,
+    p.ProductName,
+    p.Category,
+    p.Price,
+    p.DiscountPrice,
+    p.ImageURL,
+    -- Score de recomendação (0-100)
+    (
+        -- Peso por categoria preferida (30 pontos)
+        CASE WHEN p.Category = c.PreferredCategory THEN 30 ELSE 0 END +
+        
+        -- Peso por faixa etária (20 pontos)
+        CASE WHEN p.AgeGroupTarget LIKE '%' + c.AgeGroup + '%' 
+             OR p.AgeGroupTarget = 'ALL' THEN 20 ELSE 0 END +
+        
+        -- Peso por tier do cliente (15 pontos)
+        CASE 
+            WHEN c.CustomerTier = 'platinum' AND p.Price > 150 THEN 15
+            WHEN c.CustomerTier = 'gold' AND p.Price BETWEEN 80 AND 200 THEN 15
+            WHEN c.CustomerTier = 'silver' AND p.Price BETWEEN 50 AND 150 THEN 15
+            WHEN c.CustomerTier = 'bronze' AND p.Price < 100 THEN 15
+            ELSE 5 
+        END +
+        
+        -- Peso por novidade (10 pontos)
+        CASE WHEN p.IsNewArrival = 1 THEN 10 ELSE 0 END +
+        
+        -- Peso por best seller (10 pontos)
+        CASE WHEN p.IsBestseller = 1 THEN 10 ELSE 0 END +
+        
+        -- Peso por desconto (15 pontos)
+        CASE 
+            WHEN p.DiscountPrice IS NOT NULL 
+                 AND ((p.Price - p.DiscountPrice) / p.Price) > 0.2 THEN 15
+            ELSE 0 
+        END
+    ) AS RecommendationScore
+
+FROM Customers c
+CROSS JOIN ProductCatalog p
+
+WHERE 
+    -- Apenas produtos em estoque
+    p.StockStatus IN ('in_stock', 'low_stock')
+    
+    -- Disponível no estado do cliente
+    AND (p.AvailableStates = 'ALL' OR p.AvailableStates LIKE '%' + c.State + '%')
+    
+    -- Não comprou nos últimos 30 dias
+    AND NOT EXISTS (
+        SELECT 1 
+        FROM PurchaseHistory ph
+        WHERE ph.SubscriberKey = c.SubscriberKey
+          AND ph.ProductID = p.ProductID
+          AND DATEDIFF(day, ph.PurchaseDate, GETDATE()) <= 30
+    )
+    
+    -- Cliente ativo
+    AND c.Email IS NOT NULL
+
+-- Ordena por score e pega top 12 por cliente
+QUALIFY ROW_NUMBER() OVER (
+    PARTITION BY c.SubscriberKey 
+    ORDER BY RecommendationScore DESC, p.ProductName
+) <= 12</code></pre>
+                </div>
+            </div>
+
+            <!-- AMPscript -->
+            <div class="tech-block">
+                <h3>3. AMPscript - Lógica de Renderização</h3>
+                <p>Script principal que renderiza a vitrine personalizada no email:</p>
+                
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">AMPscript</span>
+                        <span class="code-file">dynamic-showcase.amp</span>
+                    </div>
+                    <pre><code>%%[
+/* ===================================
+   VITRINE DINÂMICA DE PRODUTOS
+   Desenvolvido por: Mônica Ovando
+   =================================== */
+
+/* Variáveis do Subscriber */
+VAR @subscriberKey, @firstName, @customerTier, @preferredCategory
+SET @subscriberKey = AttributeValue("SubscriberKey")
+SET @firstName = AttributeValue("FirstName")
+SET @customerTier = AttributeValue("CustomerTier")
+SET @preferredCategory = AttributeValue("PreferredCategory")
+
+/* Configurações da Vitrine */
+VAR @maxProducts, @productsPerRow
+SET @maxProducts = 8
+SET @productsPerRow = 4
+
+/* Lookup de Recomendações */
+VAR @recommendations, @rowCount, @i, @productRow
+SET @recommendations = LookupRows("ProductRecommendations", "SubscriberKey", @subscriberKey)
+SET @rowCount = RowCount(@recommendations)
+
+/* Fallback caso não tenha recomendações */
+IF @rowCount == 0 THEN
+    SET @recommendations = LookupRows("ProductCatalog", "IsBestseller", "true")
+    SET @rowCount = RowCount(@recommendations)
+ENDIF
+
+/* Limita ao máximo de produtos */
+IF @rowCount > @maxProducts THEN
+    SET @rowCount = @maxProducts
+ENDIF
+
+/* Título Personalizado baseado em Tier */
+VAR @showcaseTitle
+IF @customerTier == "platinum" THEN
+    SET @showcaseTitle = "Seleção Premium para Você"
+ELSEIF @customerTier == "gold" THEN
+    SET @showcaseTitle = "Produtos Especiais Escolhidos"
+ELSEIF @preferredCategory == "perfume" THEN
+    SET @showcaseTitle = "Perfumes que Você Vai Amar"
+ELSEIF @preferredCategory == "makeup" THEN
+    SET @showcaseTitle = "Maquiagem Perfeita para Você"
+ELSE
+    SET @showcaseTitle = "Produtos Selecionados para Você"
+ENDIF
+]%%
+
+<!-- HTML da Vitrine -->
+<table width="100%" cellpadding="0" cellspacing="0" style="max-width: 600px; margin: 0 auto; font-family: Arial, sans-serif;">
+    <tr>
+        <td style="padding: 20px; background: #fff;">
+            
+            <!-- Saudação Personalizada -->
+            <h2 style="color: #333; font-size: 24px; margin-bottom: 10px;">
+                Olá, %%=v(@firstName)=%%! 👋
+            </h2>
+            <p style="color: #666; font-size: 16px; margin-bottom: 30px;">
+                %%=v(@showcaseTitle)=%%
+            </p>
+
+            <!-- Grid de Produtos -->
+            %%[
+            SET @i = 1
+            WHILE @i <= @rowCount DO
+                SET @productRow = Row(@recommendations, @i)
+                
+                /* Extrai dados do produto */
+                VAR @productID, @productName, @category, @price, @discountPrice
+                VAR @imageURL, @productURL, @hasDiscount
+                
+                SET @productID = Field(@productRow, "ProductID")
+                SET @productName = Field(@productRow, "ProductName")
+                SET @category = Field(@productRow, "Category")
+                SET @price = Field(@productRow, "Price")
+                SET @discountPrice = Field(@productRow, "DiscountPrice")
+                SET @imageURL = Field(@productRow, "ImageURL")
+                SET @productURL = Field(@productRow, "ProductURL")
+                
+                /* Adiciona tracking UTM */
+                SET @productURL = Concat(@productURL, "?utm_source=email&utm_medium=showcase&utm_campaign=dynamic_reco&utm_content=", @productID)
+                
+                /* Verifica se tem desconto */
+                SET @hasDiscount = IIF(NOT Empty(@discountPrice), "true", "false")
+                
+                /* Calcula percentual de desconto */
+                VAR @discountPercent
+                IF @hasDiscount == "true" THEN
+                    SET @discountPercent = Format(Divide(Subtract(@price, @discountPrice), @price) * 100, "N0")
+                ENDIF
+                
+                /* Abre nova linha a cada 4 produtos */
+                IF Mod(@i, @productsPerRow) == 1 THEN
+            ]%%
+            <table width="100%" cellpadding="10" cellspacing="0">
+                <tr>
+            %%[ ENDIF ]%%
+                
+                    <!-- Card do Produto -->
+                    <td width="25%" align="center" valign="top" style="padding: 10px;">
+                        <table width="100%" cellpadding="0" cellspacing="0">
+                            <tr>
+                                <td style="border: 1px solid #e0e0e0; border-radius: 8px; overflow: hidden; background: #fff;">
+                                    
+                                    <!-- Badge de Desconto -->
+                                    %%[ IF @hasDiscount == "true" THEN ]%%
+                                    <div style="position: relative;">
+                                        <span style="position: absolute; top: 10px; right: 10px; background: #e94560; color: white; padding: 5px 10px; border-radius: 20px; font-size: 12px; font-weight: bold;">
+                                            -%%=v(@discountPercent)=%%&#37;
+                                        </span>
+                                    </div>
+                                    %%[ ENDIF ]%%
+                                    
+                                    <!-- Imagem do Produto -->
+                                    <a href="%%=RedirectTo(@productURL)=%%" style="display: block;">
+                                        <img src="%%=v(@imageURL)=%%" alt="%%=v(@productName)=%%" width="100%" style="display: block; border: none;" />
+                                    </a>
+                                    
+                                    <!-- Info do Produto -->
+                                    <table width="100%" cellpadding="10" cellspacing="0">
+                                        <tr>
+                                            <td>
+                                                <!-- Nome -->
+                                                <p style="color: #333; font-size: 14px; font-weight: bold; margin: 0 0 5px 0; line-height: 1.3;">
+                                                    %%=v(@productName)=%%
+                                                </p>
+                                                
+                                                <!-- Categoria -->
+                                                <p style="color: #999; font-size: 11px; margin: 0 0 10px 0; text-transform: uppercase;">
+                                                    %%=v(@category)=%%
+                                                </p>
+                                                
+                                                <!-- Preço -->
+                                                %%[ IF @hasDiscount == "true" THEN ]%%
+                                                <p style="margin: 0;">
+                                                    <span style="color: #999; font-size: 12px; text-decoration: line-through;">
+                                                        R$ %%=FormatNumber(@price, "N2", "pt-BR")=%%
+                                                    </span>
+                                                    <br/>
+                                                    <span style="color: #e94560; font-size: 16px; font-weight: bold;">
+                                                        R$ %%=FormatNumber(@discountPrice, "N2", "pt-BR")=%%
+                                                    </span>
+                                                </p>
+                                                %%[ ELSE ]%%
+                                                <p style="color: #333; font-size: 16px; font-weight: bold; margin: 0;">
+                                                    R$ %%=FormatNumber(@price, "N2", "pt-BR")=%%
+                                                </p>
+                                                %%[ ENDIF ]%%
+                                                
+                                                <!-- CTA -->
+                                                <a href="%%=RedirectTo(@productURL)=%%" style="display: inline-block; margin-top: 10px; padding: 8px 16px; background: #1a1a2e; color: white; text-decoration: none; border-radius: 4px; font-size: 12px; font-weight: bold;">
+                                                    Ver Produto
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                
+            %%[
+                /* Fecha linha a cada 4 produtos ou no último */
+                IF Mod(@i, @productsPerRow) == 0 OR @i == @rowCount THEN
+            ]%%
+                </tr>
+            </table>
+            %%[ 
+                ENDIF
+                SET @i = Add(@i, 1)
+            ENDWHILE
+            ]%%
+
+            <!-- CTA Final -->
+            <table width="100%" cellpadding="20" cellspacing="0" style="margin-top: 30px;">
+                <tr>
+                    <td align="center" style="background: #f5f5f5; border-radius: 8px;">
+                        <p style="color: #333; font-size: 16px; margin: 0 0 15px 0;">
+                            Quer ver mais produtos?
+                        </p>
+                        <a href="https://www.grupoboticario.com.br?utm_source=email&utm_medium=cta&utm_campaign=dynamic_reco" style="display: inline-block; padding: 12px 30px; background: #e94560; color: white; text-decoration: none; border-radius: 6px; font-size: 14px; font-weight: bold;">
+                            Explorar Catálogo Completo
+                        </a>
+                    </td>
+                </tr>
+            </table>
+
+        </td>
+    </tr>
+</table></code></pre>
+                </div>
+            </div>
+
+            <!-- Testing & Optimization -->
+            <div class="tech-block">
+                <h3>4. Testes A/B e Otimizações</h3>
+                <p>Metodologia de testes implementada:</p>
+                
+                <div class="optimization-grid">
+                    <div class="optimization-card">
+                        <h4>Teste #1: Quantidade de Produtos</h4>
+                        <p><strong>Hipótese:</strong> Mais produtos = mais opções = mais cliques</p>
+                        <p><strong>Variantes:</strong></p>
+                        <ul>
+                            <li>A: 4 produtos (controle)</li>
+                            <li>B: 8 produtos</li>
+                            <li>C: 12 produtos</li>
+                        </ul>
+                        <p><strong>Resultado:</strong> 8 produtos teve +18% CTR vs controle. 12 produtos causou "paralisia de escolha".</p>
+                        <p class="winner">✅ Vencedor: Variante B (8 produtos)</p>
+                    </div>
+
+                    <div class="optimization-card">
+                        <h4>Teste #2: Personalização do Título</h4>
+                        <p><strong>Hipótese:</strong> Título personalizado aumenta engajamento</p>
+                        <p><strong>Variantes:</strong></p>
+                        <ul>
+                            <li>A: "Produtos Recomendados" (genérico)</li>
+                            <li>B: Título baseado em tier do cliente</li>
+                            <li>C: Título baseado em categoria preferida</li>
+                        </ul>
+                        <p><strong>Resultado:</strong> Variante B teve +12% CTR, especialmente em tiers Gold/Platinum.</p>
+                        <p class="winner">✅ Vencedor: Variante B (por tier)</p>
+                    </div>
+
+                    <div class="optimization-card">
+                        <h4>Teste #3: Algoritmo de Scoring</h4>
+                        <p><strong>Hipótese:</strong> Pesos otimizados melhoram relevância</p>
+                        <p><strong>Variantes:</strong></p>
+                        <ul>
+                            <li>A: Peso igual para todos fatores</li>
+                            <li>B: Peso por categoria preferida (atual)</li>
+                            <li>C: Peso híbrido (categoria + preço + novidade)</li>
+                        </ul>
+                        <p><strong>Resultado:</strong> Variante C teve +22% CTR e +15% conversão.</p>
+                        <p class="winner">✅ Vencedor: Variante C (híbrido)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results -->
+    <section class="case-section results-section">
+        <div class="container">
+            <h2 class="section-title-centered">Resultados & Impacto</h2>
+            
+            <div class="results-grid">
+                <div class="result-card">
+                    <div class="result-icon">📈</div>
+                    <h3>Performance</h3>
+                    <ul>
+                        <li><strong>+22% CTR</strong> vs emails genéricos</li>
+                        <li><strong>+15% Conversão</strong> em compras</li>
+                        <li><strong>+35% Ticket Médio</strong> em produtos recomendados</li>
+                        <li><strong>98.5% Entregabilidade</strong> mantida</li>
+                    </ul>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-icon">💰</div>
+                    <h3>Impacto no Negócio</h3>
+                    <ul>
+                        <li><strong>R$ 2.8M</strong> em revenue adicional (6 meses)</li>
+                        <li><strong>4.2M emails/mês</strong> personalizados</li>
+                        <li><strong>38% redução</strong> em descadastros</li>
+                        <li><strong>ROI de 680%</strong> do projeto</li>
+                    </ul>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-icon">⚙️</div>
+                    <h3>Eficiência Operacional</h3>
+                    <ul>
+                        <li><strong>70% redução</strong> em tempo de setup de campanha</li>
+                        <li><strong>Automação completa</strong> de recomendações</li>
+                        <li><strong>Escalável</strong> para milhões de clientes</li>
+                        <li><strong>Manutenção mínima</strong> pós-implementação</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Learnings -->
+    <section class="case-section">
+        <div class="container">
+            <h2 class="section-title-centered">Aprendizados & Melhores Práticas</h2>
+            
+            <div class="learnings-content">
+                <div class="learning-block">
+                    <h3>🎯 AMPscript Performance</h3>
+                    <ul>
+                        <li>Minimize lookups usando queries pré-calculadas</li>
+                        <li>Use rowcount limits para evitar loops infinitos</li>
+                        <li>Cache variáveis que serão reutilizadas</li>
+                        <li>Prefira queries SQL automation vs lookups em tempo real</li>
+                    </ul>
+                </div>
+
+                <div class="learning-block">
+                    <h3>📊 Data Architecture</h3>
+                    <ul>
+                        <li>Índices em SubscriberKey são essenciais</li>
+                        <li>Desnormalize dados para performance</li>
+                        <li>Mantenha histórico separado de dados transacionais</li>
+                        <li>Use retention policies para gerenciar volume</li>
+                    </ul>
+                </div>
+
+                <div class="learning-block">
+                    <h3>🔄 Personalização</h3>
+                    <ul>
+                        <li>Balanceie personalização com simplicidade</li>
+                        <li>Sempre tenha fallback para dados ausentes</li>
+                        <li>Teste edge cases (novo cliente, sem histórico, etc)</li>
+                        <li>A/B teste agressivamente - dados > intuição</li>
+                    </ul>
+                </div>
+
+                <div class="learning-block">
+                    <h3>📧 Email Design</h3>
+                    <ul>
+                        <li>Mobile-first sempre (>65% das aberturas)</li>
+                        <li>Imagens otimizadas (<50kb por produto)</li>
+                        <li>Tabelas para layout (compatibilidade Outlook)</li>
+                        <li>Inline CSS obrigatório</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="case-cta">
+        <div class="container">
+            <h2>Gostou deste case?</h2>
+            <p>Veja outros projetos ou entre em contato para discutir como posso ajudar seu negócio.</p>
+            <div class="cta-buttons">
+                <a href="../index.html#work" class="btn btn-primary">Ver Mais Projetos</a>
+                <a href="../index.html#contact" class="btn btn-secondary">Entrar em Contato</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <div class="footer-logo">MO</div>
+                    <p class="footer-tagline">Desenvolvendo experiências de email marketing que convertem</p>
+                </div>
+                <div class="footer-right">
+                    <div class="footer-links">
+                        <a href="../index.html#home">Início</a>
+                        <a href="../index.html#work">Portfolio</a>
+                        <a href="../index.html#contact">Contato</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Mônica Ovando. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
